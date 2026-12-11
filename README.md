@@ -11,7 +11,7 @@ organization-specific endpoints, accounts, data, or deployment rules.
 
 - English and Russian skill instructions and references.
 - A small Python GET-only starter: one request/page, explicit execution, bounded
-  responses, sanitized diagnostics and private optional output.
+  responses, sanitized diagnostics and optional output (mode `0600` on POSIX).
 - Offline tests. No dependency installation or live 1C access is needed to use
   the instructions; the helper needs Python 3.9+ and its standard library.
 
@@ -70,7 +70,8 @@ For an authorized real read, set `ODATA_BASE_URL`, `ODATA_USER` and
 `ODATA_PASSWORD` in the private environment of the executing tool, then add
 `--execute`. Use `--resource '$metadata'` for metadata. Raw persistence requires
 `--output /your/approved/new-file.json`; the CLI otherwise returns aggregates.
-Use `--allow-http` only for an explicitly trusted plaintext connection.
+On Windows, `0600` does not establish an ACL: verify directory/file access
+permissions before using `--output`. Use `--allow-http` only for an explicitly trusted plaintext connection.
 
 The starter accepts collection names, `$metadata`, and a single GUID key. It does not implement composite-key URLs or register functions; use an approved HTTP tool for those after checking metadata. A GUID entity read must include `Ref_Key` in `$select` so the response identity can be checked. Only the OData v3 JSON envelope is supported; Basic authentication is the bundled example, not a requirement for every publication.
 

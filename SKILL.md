@@ -73,8 +73,9 @@ python3 scripts/odata_get.py --resource Catalog_Items --select Ref_Key,Descripti
 
 Entity names here are illustrative: replace them with published metadata.
 An agent may add `--execute` within an already authorized read request.
-The CLI prints aggregate diagnostics; `--output` saves a new private file
-when raw persistence is explicitly needed. Imported Python APIs let approved
+The CLI prints aggregate diagnostics; `--output` saves a new file
+when raw persistence is explicitly needed. It requests mode `0600` on POSIX;
+on Windows, verify the destination directory/file ACL separately before use. Imported Python APIs let approved
 tools process a response in memory. This helper is not an ETL loader, a complete
 pagination implementation, or an attestation of server permissions.
 
