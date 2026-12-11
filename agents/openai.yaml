@@ -1,0 +1,4 @@
+interface:
+  display_name: "1C OData"
+  short_description: "Подключение, запросы по датам и проверка выгрузок 1С"
+  default_prompt: "Используй $1c-odata для подключения к 1С и проверки запроса через OData."
